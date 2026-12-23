@@ -1,0 +1,7 @@
+/docs/downloads/
+/build_data.py
+/LOCAL.md
+/.release/
+__pycache__/
+*.pyc
+.DS_Store

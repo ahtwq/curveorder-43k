@@ -1,0 +1,295 @@
+{
+  "preset": "narrow128v3",
+  "scope": "single open non-self-intersecting curve; unordered points; no outliers",
+  "guarantee": "Strictly increasing local x for function graphs, no proper crossings for parametric observations",
+  "generator_sha256": "c2d10dd64a945d7bfe559269dede7b27e565739f12624c9b8519f9230cdf80bf",
+  "noise": {
+    "discrete_ratios": [
+      0.0,
+      0.1,
+      0.25,
+      0.5
+    ],
+    "unit": "sigma divided by median clean adjacent-point distance",
+    "ood_noise_sampler": "one uniform draw per equal-width stratum across [0.5, 1.0]"
+  },
+  "splits": {
+    "train": {
+      "families": [
+        "arc_open",
+        "fourier",
+        "gaussian",
+        "hairpin",
+        "highwave",
+        "spiral",
+        "spline",
+        "zigzag"
+      ],
+      "n_range": [
+        100,
+        128
+      ],
+      "noises": [
+        0.0,
+        0.1,
+        0.25,
+        0.5
+      ],
+      "count": 40000,
+      "seed0": 3100000,
+      "sha256": "fa569a36e13547e234f733534a5658ea4a9a1f7030369bcd9c96528c07a9b1a1",
+      "generation_retries": 0,
+      "n_min": 100,
+      "n_max": 128,
+      "samplers": [
+        "arc",
+        "density",
+        "gap",
+        "random",
+        "stratified",
+        "uniform"
+      ],
+      "noise_min": 0.0,
+      "noise_max": 0.5
+    },
+    "val": {
+      "families": [
+        "arc_open",
+        "fourier",
+        "gaussian",
+        "hairpin",
+        "highwave",
+        "spiral",
+        "spline",
+        "zigzag"
+      ],
+      "n_range": [
+        100,
+        128
+      ],
+      "noises": [
+        0.0,
+        0.1,
+        0.25,
+        0.5
+      ],
+      "count": 1000,
+      "seed0": 3200000,
+      "sha256": "2c92199e576944136496185019438bc5e0fa5a76a9508b0ed5bf87a7eff6f455",
+      "generation_retries": 0,
+      "n_min": 100,
+      "n_max": 128,
+      "samplers": [
+        "arc",
+        "density",
+        "gap",
+        "random",
+        "stratified",
+        "uniform"
+      ],
+      "noise_min": 0.0,
+      "noise_max": 0.5
+    },
+    "test": {
+      "families": [
+        "arc_open",
+        "fourier",
+        "gaussian",
+        "hairpin",
+        "highwave",
+        "spiral",
+        "spline",
+        "zigzag"
+      ],
+      "n_range": [
+        100,
+        128
+      ],
+      "noises": [
+        0.0,
+        0.1,
+        0.25,
+        0.5
+      ],
+      "count": 1000,
+      "seed0": 3300000,
+      "sha256": "75caddffb3dcece2a58dc0c70e61a3b42a52f17fbe1a5483b62d5036eea87e20",
+      "generation_retries": 0,
+      "n_min": 100,
+      "n_max": 128,
+      "samplers": [
+        "arc",
+        "density",
+        "gap",
+        "random",
+        "stratified",
+        "uniform"
+      ],
+      "noise_min": 0.0,
+      "noise_max": 0.5
+    },
+    "ood_family": {
+      "families": [
+        "piecewise"
+      ],
+      "n_range": [
+        100,
+        128
+      ],
+      "noises": [
+        0.0,
+        0.1,
+        0.25,
+        0.5
+      ],
+      "count": 300,
+      "seed0": 3400000,
+      "sha256": "6754c462da37a53b4478d798edbf6aed62d467b58af1c24641f2e22114379f71",
+      "generation_retries": 0,
+      "n_min": 100,
+      "n_max": 128,
+      "samplers": [
+        "arc",
+        "density",
+        "gap",
+        "random",
+        "stratified",
+        "uniform"
+      ],
+      "noise_min": 0.0,
+      "noise_max": 0.5
+    },
+    "ood_size": {
+      "families": [
+        "arc_open",
+        "fourier",
+        "gaussian",
+        "hairpin",
+        "highwave",
+        "spiral",
+        "spline",
+        "zigzag"
+      ],
+      "n_range": [
+        150,
+        500
+      ],
+      "noises": [
+        0.0,
+        0.1,
+        0.25,
+        0.5
+      ],
+      "count": 300,
+      "seed0": 3500000,
+      "spread_points": true,
+      "sha256": "fbedeaf280e1bccfe2ee430eb7ce360785fe7b185458dc29ba1cd2a6e99d0f13",
+      "generation_retries": 0,
+      "n_min": 150,
+      "n_max": 500,
+      "samplers": [
+        "arc",
+        "density",
+        "gap",
+        "random",
+        "stratified",
+        "uniform"
+      ],
+      "noise_min": 0.0,
+      "noise_max": 0.5
+    },
+    "ood_noise": {
+      "families": [
+        "arc_open",
+        "fourier",
+        "gaussian",
+        "hairpin",
+        "highwave",
+        "spiral",
+        "spline",
+        "zigzag"
+      ],
+      "n_range": [
+        100,
+        128
+      ],
+      "noises": null,
+      "count": 400,
+      "seed0": 3600000,
+      "noise_range": [
+        0.5,
+        1.0
+      ],
+      "sha256": "d41a89576b60448e8f5be11a024720c11da939617000feff147e746885212685",
+      "generation_retries": 0,
+      "n_min": 100,
+      "n_max": 128,
+      "samplers": [
+        "arc",
+        "density",
+        "gap",
+        "random",
+        "stratified",
+        "uniform"
+      ],
+      "noise_min": 0.5011007777630669,
+      "noise_max": 0.9988748181513927
+    }
+  },
+  "complexity_quantiles": {
+    "n": [
+      100.0,
+      101.0,
+      107.0,
+      114.0,
+      121.0,
+      127.0,
+      500.0
+    ],
+    "turning_pi": [
+      0.0019997259889565737,
+      0.6097360748281305,
+      1.2875684785299537,
+      2.000000000017182,
+      3.4274565924459672,
+      12.174889672419196,
+      17.24363907375813
+    ],
+    "tortuosity": [
+      1.000000630162435,
+      1.0753517500476992,
+      1.308089362551634,
+      2.464206093097905,
+      5.147903185146936,
+      9.855244850299233,
+      18.7597225270508
+    ],
+    "min_nonlocal_ratio": [
+      0.2017929537548953,
+      1.0554603494873556,
+      2.0920022514250163,
+      3.1322950212410365,
+      4.034480569771691,
+      5.031250328906274,
+      23.003050298766965
+    ],
+    "noisy_min_nonlocal_ratio": [
+      0.12953067068784224,
+      0.958873649369241,
+      1.8584538221690892,
+      2.758213363759946,
+      3.6480012968618514,
+      4.719559832233497,
+      22.66324281642771
+    ],
+    "noise_x_clip_rate": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.16346153846153846,
+      0.5546218487394958,
+      0.9150943396226415
+    ]
+  }
+}

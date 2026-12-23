@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CurveOrder-43K · Point ordering and curve reconstruction</title>
+  <meta name="description" content="Explore 43,000 open planar curves with unordered 2D points, reference orders and clean geometry. Inspect examples, compare distributions and download the benchmark.">
+  <meta name="theme-color" content="#052c2c">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="art.js"></script>
+  <script defer src="assets/examples.js"></script>
+  <script defer src="assets/files.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#examples" data-zh="跳到交互算例">Skip to examples</a>
+  <header>
+    <div class="wrap navbar">
+      <a href="#overview" class="brand"><img src="assets/mark.svg" width="38" height="38" alt="">CurveOrder<span>-43K</span></a>
+      <nav id="nav" aria-label="Navigation">
+        <a href="#overview" data-zh="概览">Overview</a>
+        <a href="#examples" data-zh="算例">Examples</a>
+        <a href="#generation" data-zh="生成过程">Generation</a>
+        <a href="#distribution" data-zh="数据分布">Distribution</a>
+        <a href="#downloads" data-zh="数据下载">Downloads</a>
+        <a href="#evaluation" data-zh="评价协议">Evaluation</a>
+      </nav>
+      <div class="tools">
+        <button id="language" title="中文 / English"><i data-icon="globe"></i><span data-zh="EN">中文</span></button>
+        <button class="btn small" id="cite"><i data-icon="quote"></i><span data-zh="引用">Cite</span></button>
+        <button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><i data-icon="menu"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="overview">
+      <canvas id="art" aria-hidden="true"></canvas>
+      <div class="wrap intro">
+        <div class="eyebrow" data-zh="计算几何 · 合成数据集">Synthetic geometry dataset</div>
+        <h1>CurveOrder<span>-43K</span></h1>
+        <p data-zh="从无序二维点恢复点序与重建平面开放曲线的基准数据集。">A benchmark for point ordering and open planar curve reconstruction from unordered 2D points.</p>
+        <div class="actions">
+          <a class="btn primary" href="#examples"><span data-zh="浏览算例">Explore examples</span><i data-icon="right"></i></a>
+          <a class="btn outline" href="#downloads"><i data-icon="download"></i><span data-zh="下载数据">Download data</span></a>
+        </div>
+      </div>
+    </section>
+    <div class="figures">
+      <div class="wrap stats">
+        <div><i data-icon="layers"></i><div><strong>43,000</strong><span data-zh="合成曲线">Synthetic curves</span></div></div>
+        <div><i data-icon="curve"></i><div><strong>8</strong><span data-zh="训练曲线族">Training families</span></div></div>
+        <div><i data-icon="points"></i><div><strong>6</strong><span data-zh="采样方式">Sampling schemes</span></div></div>
+        <div><i data-icon="branch"></i><div><strong>3</strong><span data-zh="分布外测试集">Out-of-distribution tests</span></div></div>
+      </div>
+    </div>
+
+    <section class="section" id="examples">
+      <div class="wrap">
+        <div class="heading">
+          <div class="row"><h2 data-zh="交互算例">Example explorer</h2><span id="total" class="count"></span></div>
+          <div class="row selectbar">
+            <div id="groups" class="segmented">
+              <button data-group="all" data-zh="全部" aria-pressed="true">All</button>
+              <button data-group="test" data-zh="分布内">In-distribution</button>
+              <button data-group="ood" data-zh="分布外">Out-of-distribution</button>
+            </div>
+            <button id="filter" class="btn small" aria-controls="filters" aria-expanded="false"><i data-icon="filter"></i><span data-zh="筛选">Filters</span><span id="filterN"></span></button>
+          </div>
+        </div>
+        <div id="filters" hidden>
+          <label><span data-zh="曲线族">Family</span><select id="family"></select></label>
+          <label><span data-zh="采样方式">Sampling</span><select id="sampler"></select></label>
+          <label><span data-zh="点数">Points</span><select id="n"></select></label>
+          <label><span data-zh="名义噪声比">Nominal noise</span><select id="noise"></select></label>
+          <button class="link reset"><i data-icon="reset"></i><span data-zh="重置">Reset</span></button>
+        </div>
+        <div class="rail">
+          <button class="arrow prev" aria-label="Previous examples"><i data-icon="left"></i></button>
+          <div id="gallery" role="group" aria-label="Examples"></div>
+          <button class="arrow next" aria-label="Next examples"><i data-icon="right"></i></button>
+        </div>
+        <div id="nothing" hidden>
+          <span data-zh="没有符合筛选条件的预览算例。">No preview examples match these filters.</span>
+          <button class="link reset" data-zh="清除筛选">Clear filters</button>
+        </div>
+        <div id="detail">
+          <div id="chart">
+            <div class="plot-head">
+              <div id="layers">
+                <button data-layer="points"><b></b><span data-zh="输入点">Input points</span></button>
+                <button data-layer="order"><b></b><span data-zh="真实点序">True order</span></button>
+                <button data-layer="clean"><b></b><span data-zh="无噪参考曲线">Clean curve</span></button>
+              </div>
+              <button id="expand" aria-label="Expand plot"><i data-icon="expand"></i></button>
+            </div>
+            <div class="plotbox">
+              <svg id="plot" viewBox="0 0 680 360" role="img"></svg>
+              <div class="zoom"><button id="minus" aria-label="Zoom out">−</button><button id="scale" title="Reset zoom">100%</button><button id="plus" aria-label="Zoom in">+</button></div>
+            </div>
+          </div>
+          <div id="inspector">
+            <div class="row between"><span id="sample-code"></span><a class="link" id="json"><i data-icon="download"></i> JSON</a></div>
+            <h3 id="sample-title"></h3>
+            <dl id="sample-data"></dl>
+            <div id="insight" aria-live="polite"></div>
+          </div>
+        </div>
+        <p class="footnote" data-zh="这 12 条算例取自四个测试集，仅供浏览和格式验证。图中已消除随机旋转，横纵轴等比例显示。下载保留原始坐标和输入行序。">These 12 examples come from the four test sets. Use them for inspection only. Plots undo the random rotation with equal axis scales. Downloads preserve the original coordinates and input order.</p>
+      </div>
+    </section>
+
+    <section class="section shaded" id="generation">
+      <div class="wrap">
+        <h2 data-zh="数据生成过程">How the data is generated</h2>
+        <p class="lede" data-zh="每条样本包含一条无自交的平面开放曲线。无序输入点配有真实点序、逐点对应的无噪坐标和稠密无噪参考曲线，可以分别评价排序与重建精度。">Each unordered point set comes from one open planar curve without self-intersections. Its reference order, corresponding noise-free points and dense reference curve let you evaluate ordering and geometric accuracy separately.</p>
+        <div class="steps" id="steps"></div>
+        <details>
+          <summary><span data-zh="曲线族、噪声模型与质量检查">Curve families, noise model and quality checks</span><i data-icon="down"></i></summary>
+          <div>
+            <p data-zh="训练集包含傅里叶曲线、高斯峰、自然三次样条、锯齿线和高频波，以及螺旋线、近闭合开弧和发夹弯。分布外曲线族在 4–7 个等距横坐标上随机生成高度，再以线段连接。">The training families are Fourier series, Gaussian peaks, natural cubic splines, zigzags, high-frequency waves, spirals, nearly closed arcs and hairpin bends. For the held-out family, straight segments join random heights at four to seven equally spaced abscissae.</p>
+            <p data-zh="设 h₀ 为相邻无噪点间距的中位数，名义噪声标准差 σ = r h₀。函数图像在局部横纵轴方向分别使用 σ/2、σ，并裁剪横向位移以保序。参数曲线在两轴上均使用 σ，若真序折线自交，则重抽或平滑扰动。">Let h₀ be the median distance between consecutive clean points. The nominal Gaussian standard deviation is σ = r h₀. For function graphs we use σ/2 horizontally and σ vertically, clipping horizontal shifts to preserve order. For parametric curves we use σ on both axes and redraw or smooth perturbations if the ordered polyline intersects itself.</p>
+            <p data-zh="实测噪声比为两轴坐标位移的均方根除以 h₀。高噪声下，裁剪会改变位移分布。审计确认 43,000 个样本 ID、无序点集和无噪形状指纹均无重复。">The effective ratio is the root mean square of coordinate displacements divided by h₀. Clipping changes the distribution at high noise. The audit found 43,000 distinct IDs, unordered point sets and clean shape fingerprints.</p>
+            <a class="link" href="assets/data-audit.json" download><i data-icon="download"></i><span data-zh="下载数据审计报告">Download audit report</span></a>
+          </div>
+        </details>
+      </div>
+    </section>
+    <section class="section" id="distribution">
+      <div class="wrap">
+        <h2 data-zh="数据分布">Dataset distribution</h2>
+        <p class="lede" data-zh="六个划分互不重叠。训练集中，每个曲线族在每个噪声档位各有 1,250 条曲线。三组分布外测试分别改变曲线类型、点数和噪声强度。">The six splits are disjoint. Each training family contributes 1,250 curves per noise level. Three out-of-distribution (OOD) tests change one factor at a time.</p>
+        <div id="distribution-bar"></div>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th data-zh="数据划分">Split</th><th data-zh="曲线数">Curves</th><th data-zh="每条点数">Points per curve</th><th data-zh="曲线族">Families</th><th data-zh="每族数量">Per family</th><th data-zh="噪声分配">Noise allocation</th></tr></thead>
+            <tbody id="splits"></tbody>
+          </table>
+        </div>
+        <p class="footnote" data-zh="四档名义噪声比分别为 0、0.1、0.25、0.5。高噪声集在 [0.5, 1] 的 400 个等宽区间中各均匀抽取一次。各划分中六种采样方式的曲线数相差至多一条。">The four standard noise ratios are 0, 0.1, 0.25 and 0.5. The higher-noise set uses one uniform draw from each of 400 equal-width intervals in [0.5, 1]. In each split the six sampling schemes differ in count by at most one.</p>
+      </div>
+    </section>
+
+    <section class="section shaded" id="downloads">
+      <div class="wrap">
+        <div class="heading"><h2 data-zh="下载数据">Download data</h2><a class="link" href="assets/SHA256SUMS.txt" download><i data-icon="shield"></i><span data-zh="下载 SHA-256 清单">SHA-256 checksums</span></a></div>
+        <p class="lede" data-zh="预览包包含 12 条独立 JSON。每个完整划分均为 ZIP，含分开的输入和标签 NPZ、逐条元数据 JSONL 及 Python 读取示例。">Start with 12 examples in JSON. Each split ZIP includes separate NPZ files for inputs and labels, JSONL metadata, and a Python loader.</p>
+        <div class="downloads" id="packages"></div>
+        <p class="footnote"><span id="release-note"></span> <a class="link" href="https://github.com/ahtwq/curveorder-43k/releases/tag/v1.0.0" data-zh="查看版本说明">Release notes</a></p>
+        <details id="format">
+          <summary><span data-zh="数据格式与 Python 读取示例">File format and Python quick start</span><i data-icon="down"></i></summary>
+          <div>
+            <p data-zh="解压任一完整划分，在解压目录下使用 Python 与 NumPy 运行以下示例。预测阶段仅使用 points。">Extract a split and run this in the extracted folder with Python and NumPy. Use only points as model inputs.</p>
+            <pre><code>from load_curve import iter_curves
+
+row = next(iter_curves(".", labels=True))
+points = row["points"]
+ordered = points[row["order"]]
+reference = row["clean_dense"]
+print(row["id"], points.shape, reference.shape)</code></pre>
+            <p data-zh="point_offsets 给出每条曲线在 points、order 和 clean_ordered 中的范围。order 是从零开始的局部排列。dense_offsets 对应 clean_dense，通常为 2,000 点，发夹弯为 1,498 或 1,996 点。">point_offsets slices points, order and clean_ordered. Each order is a local zero-based permutation. dense_offsets slices clean_dense, with 2,000 points per curve or 1,498 or 1,996 for hairpin bends.</p>
+            <div class="row"><a class="link" href="assets/load_curve.py" download><i data-icon="download"></i>load_curve.py</a><a class="link" href="assets/source-manifest.json" download><i data-icon="download"></i><span data-zh="原始数据清单">Source manifest</span></a></div>
+          </div>
+        </details>
+      </div>
+    </section>
+    <section class="section" id="evaluation">
+      <div class="wrap">
+        <h2 data-zh="评价协议">Evaluation protocol</h2>
+        <p class="lede" data-zh="用验证集选择模型。使用相同的权重对四个测试集分别评测，按曲线等权汇总。">Select the model on validation data. Keep the same weights across all four test sets, report each set separately and weight curves equally.</p>
+        <div id="metrics"></div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap"><a class="brand" href="#overview"><img src="assets/mark.svg" width="32" height="32" alt="">CurveOrder<span>-43K</span></a><a class="link" href="https://github.com/ahtwq/curveorder-43k">GitHub</a><button class="link" id="cite2" data-zh="引用与许可">Citation &amp; license</button><a class="link" href="#overview"><span data-zh="返回顶部">Back to top</span><i data-icon="up"></i></a></div></footer>
+  <dialog id="citation" aria-labelledby="cite-title">
+    <div class="row between"><h3 id="cite-title" data-zh="引用与许可">Citation &amp; license</h3><button class="close" aria-label="Close"><i data-icon="close"></i></button></div>
+    <p data-zh="引用时请注明数据集名称、版本和发布地址。目前未指定数据集许可协议。">Please include the dataset name, version and release URL in your citation. A dataset license has yet to be specified.</p>
+    <pre id="bib">@misc{curveorder43k,
+  title = {{CurveOrder-43K}: A Benchmark for Point Ordering and Open Planar Curve Reconstruction},
+  howpublished = {GitHub Releases},
+  url = {https://github.com/ahtwq/curveorder-43k/releases/tag/v1.0.0},
+  note = {Version 1.0.0}
+}</pre>
+    <button class="btn solid" id="copy"><i data-icon="copy"></i><span data-zh="复制 BibTeX">Copy BibTeX</span></button>
+  </dialog>
+  <div id="notice" role="status"></div>
+</body>
+</html>
